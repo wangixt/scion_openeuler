@@ -1,0 +1,53 @@
+# Scion Global Settings for iSulad Runtime
+#
+# This configuration enables iSulad as the container runtime
+# for running OpenCode agents.
+
+schema_version: "1"
+
+# Active profile determines which runtime to use
+active_profile: isulad
+
+# Default harness template for new agents
+default_template: opencode-demo
+
+# Default harness-config for new agents
+default_harness_config: opencode
+
+# Container image registry path (empty for local images)
+image_registry: "localhost"
+
+# CLI behavior settings
+cli:
+  autohelp: true
+
+# Runtime configurations
+runtimes:
+  docker:
+    type: docker
+    host: ""
+  podman:
+    type: podman
+    host: ""
+  isulad:
+    type: isulad
+    host: ""
+  container:
+    type: container
+  kubernetes:
+    type: kubernetes
+    context: ""
+    namespace: ""
+
+# Profiles combine runtime with optional overrides
+profiles:
+  local:
+    runtime: isulad
+  docker:
+    runtime: docker
+  podman:
+    runtime: podman
+  isulad:
+    runtime: isulad
+  remote:
+    runtime: kubernetes

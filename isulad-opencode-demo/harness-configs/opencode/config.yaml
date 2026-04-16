@@ -1,0 +1,14 @@
+# OpenCode Harness Configuration for iSulad
+#
+# This configuration specifies how to run OpenCode agents
+# using iSulad container runtime.
+
+harness: opencode
+image: localhost/scion/scion-opencode:latest
+user: root
+
+# Environment variables passed to the container
+# For demo, we use the hardcoded API key. In production, use $DEEPSEEK_API_KEY
+env:
+  OPENAI_API_KEY: sk-05f44bfa0ba94367bb58c714e5729566
+  OPENAI_BASE_URL: https://api.deepseek.com

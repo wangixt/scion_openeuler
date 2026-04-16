@@ -1,0 +1,7 @@
+# OpenCode Demo Template
+#
+# A simple template for running OpenCode agents with DeepSeek API.
+
+name: opencode-demo
+description: OpenCode agent using DeepSeek API for code assistance
+harness_config: opencode

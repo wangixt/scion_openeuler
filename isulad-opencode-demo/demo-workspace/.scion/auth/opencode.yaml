@@ -1,0 +1,3 @@
+# Auth configuration for OpenCode with DeepSeek API
+anthropic_api_key: ""
+openai_api_key: "sk-05f44bfa0ba94367bb58c714e5729566"

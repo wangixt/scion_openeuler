@@ -45,7 +45,7 @@ func GetRuntime(grovePath string, profileName string) Runtime {
 			util.Debugf("GetRuntime: ResolveRuntime failed: %v", err)
 			// If profile resolution fails, we might be passed a direct runtime type
 			// Fallback to legacy behavior for now if profileName matches a known type
-			if profileName == "docker" || profileName == "podman" || profileName == "kubernetes" || profileName == "k8s" || profileName == "container" || profileName == "remote" || profileName == "local" {
+			if profileName == "docker" || profileName == "podman" || profileName == "kubernetes" || profileName == "k8s" || profileName == "container" || profileName == "remote" || profileName == "local" || profileName == "isulad" {
 				runtimeType = profileName
 				util.Debugf("GetRuntime: using profileName as runtimeType: %s", runtimeType)
 			} else {
@@ -77,13 +77,16 @@ func GetRuntime(grovePath string, profileName string) Runtime {
 				util.Debugf("GetRuntime: 'container' CLI not found on macOS, using docker")
 			}
 		} else {
-			// On Linux, prefer podman over docker when both are available
-			if _, err := exec.LookPath("podman"); err == nil {
+			// On Linux, prefer isulad over podman over docker when both are available
+			if _, err := exec.LookPath("isula"); err == nil {
+				runtimeType = "isulad"
+				util.Debugf("GetRuntime: detected 'isula' on Linux")
+			} else if _, err := exec.LookPath("podman"); err == nil {
 				runtimeType = "podman"
 				util.Debugf("GetRuntime: detected 'podman' on Linux")
 			} else {
 				runtimeType = "docker"
-				util.Debugf("GetRuntime: 'podman' not found on Linux, using docker")
+				util.Debugf("GetRuntime: 'isula' and 'podman' not found on Linux, using docker")
 			}
 		}
 	}
@@ -111,6 +114,12 @@ func GetRuntime(grovePath string, profileName string) Runtime {
 			}
 		}
 		return pr
+	case "isulad":
+		ir := NewISuladRuntime()
+		if rtConfig.Host != "" {
+			ir.Host = rtConfig.Host
+		}
+		return ir
 	case "kubernetes", "k8s":
 		k8sClient, err := k8s.NewClientWithContext(os.Getenv("KUBECONFIG"), rtConfig.Context)
 		if err != nil {

@@ -1,0 +1,15 @@
+# 基于已有镜像安装 node 和 opencode
+FROM localhost/scion/scion-opencode:latest
+
+USER root
+
+# openEuler 使用 yum/rpm 安装 nodejs
+RUN yum install -y nodejs npm && yum clean all
+
+# 安装 opencode
+RUN npm install -g opencode-ai && npm cache clean --force
+
+# 验证安装
+RUN node --version && npm --version && which opencode
+
+CMD ["opencode"]

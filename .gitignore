@@ -2,6 +2,8 @@
 .scion/agents
 .scion/harness-configs
 .scion/settings.yaml
+isulad-opencode-demo/demo-workspace/.scion/agents/
+isulad-opencode-demo/.scion/
 # binaries
 /build/
 /.build/
@@ -44,3 +46,4 @@ npm-debug.log*
 *.swo
 .DS_Store
 Thumbs.db
+.scion/agents/
