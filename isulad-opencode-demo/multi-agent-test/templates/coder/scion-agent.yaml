@@ -1,0 +1,3 @@
+name: coder-agent
+description: Agent responsible for writing code implementation
+harness_config: opencode

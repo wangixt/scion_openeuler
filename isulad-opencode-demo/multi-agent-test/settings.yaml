@@ -1,0 +1,41 @@
+# Scion Global Settings for Multi-Agent Test
+
+schema_version: "1"
+
+active_profile: isulad
+default_template: coder-agent
+default_harness_config: opencode
+
+image_registry: "localhost"
+
+cli:
+  autohelp: true
+
+runtimes:
+  docker:
+    type: docker
+    host: ""
+  podman:
+    type: podman
+    host: ""
+  isulad:
+    type: isulad
+    host: ""
+  container:
+    type: container
+  kubernetes:
+    type: kubernetes
+    context: ""
+    namespace: ""
+
+profiles:
+  local:
+    runtime: isulad
+  docker:
+    runtime: docker
+  podman:
+    runtime: podman
+  isulad:
+    runtime: isulad
+  remote:
+    runtime: kubernetes
